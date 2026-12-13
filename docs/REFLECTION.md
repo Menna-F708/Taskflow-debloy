@@ -1,14 +1,11 @@
- 1. Why do we keep json-server at 0.17.4?
-We keep json-server at version 0.17.4 because the project uses features and commands that work with this version. Newer versions have some changes, so using a newer version might cause compatibility issues or make some commands work differently.
-2. What problem does Context solve that outlet context didn't?
-Outlet context is useful for sharing data between a parent route and its child routes.
+ 1. Why shouldn't you put an API key in a VITE_ variable?
 
-But Context can share data between different components without needing them to be directly connected through the routing structure.
+Because Vite puts every VITE_ variable that the code uses into the JavaScript bundle at build time. The bundle is downloaded by the browser, so anyone can open DevTools and read the key. Secret keys should stay on the server, and the front end should call the server, which then uses the key.
 
-For example, if multiple components need access to the same tasks data, Context allows us to share that data without passing props through many components.
-3. Why does useTasksContext throw when there is no provider?
-Because useTasksContext should only be used inside a component that is wrapped with TasksProvider.
+2. Why do tests use roles and labels instead of class names?
 
-Throwing an error helps us catch mistakes early. Instead of getting an undefined value and facing unexpected errors later, we get a clear message that the provider is missing.
+Because roles and labels are how real users, including screen reader users, find elements on the page. Class names are only for styling and can change without changing how the app works, which would break the tests for no reason. Using roles and labels also helps us notice accessibility problems.
 
-This makes debugging easier and helps prevent bugs.
+3. What did you learn in this course that you'll use in your next project?
+
+I will write tests for the important logic, like reducers and helper functions. I will check accessibility with Lighthouse, especially color contrast and keyboard use. I will also keep the API address in environment variables, and deploy early so I can find production problems before the end. 

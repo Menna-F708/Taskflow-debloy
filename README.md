@@ -1,13 +1,13 @@
-# Taskflow
+ # Taskflow
 
 A calm task manager. Organize tasks into projects, track your progress, and keep everything in sync with a small Node API.
 
 ![Taskflow dashboard](docs/screenshot.png)
 
-**Live app:** https://YOUR-APP.vercel.app
-**Live API:** https://YOUR-API.onrender.com/health
+**Live app:** https://taskflow-debloy-5cml.vercel.app/
+**Live API:** https://taskflow-debloy.vercel.app/health 
 
-> The API runs on a free plan, so the first request after a quiet period can take up to a minute while it wakes up.
+> The API is a demo on a free plan: changes are stored temporarily and can reset to the starting data.
 
 ## Features
 
@@ -29,7 +29,7 @@ A calm task manager. Organize tasks into projects, track your progress, and keep
 | API | Node.js, json-server 0.17 with a custom `/login` route |
 | Testing | Vitest, React Testing Library, user-event |
 | Quality | ESLint, `tsc` in strict mode, GitHub Actions CI |
-| Hosting | Vercel (front end), Render (API) |
+| Hosting | Vercel (front end and API) |
 
 ## Project structure
 
@@ -54,8 +54,8 @@ You need **Node.js 24 (24.15 or newer)**, or 22.22.2+ on the 22 line, plus npm. 
 ### 1. Get the code and install
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/taskflow.git
-cd taskflow
+git clone https://github.com/Menna-F708/Taskflow-debloy.git
+cd Taskflow-deploy
 npm run install:all
 ```
 
@@ -136,33 +136,24 @@ npm run build     # type-check with tsc, then build for production
 `npm run build` refuses a missing or `localhost` API address. To build on your computer, first create `client/.env.production.local` with your deployed API:
 
 ```bash
-VITE_API_URL=https://YOUR-API.onrender.com
+VITE_API_URL=https://taskflow-debloy.vercel.app
 ```
 
 ## Deploy
 
-### API on Render
+The repository is deployed as two Vercel projects.
 
-1. Push the repo to GitHub.
-2. In Render choose **New → Blueprint** and select the repo. It reads [render.yaml](render.yaml) and creates the `taskflow-api` service from the `server/` folder.
-   (Manual setup also works: **New → Web Service**, root directory `server`, build command `npm install`, start command `npm start`.)
-3. When it is live, open `https://YOUR-API.onrender.com/health`. You should see `{"status":"ok"}`.
-
-The free plan has no persistent disk, so tasks you create reset to the seed data when the service restarts.
-
-### API on Vercel (no bank card needed)
+### API on Vercel
 
 1. In Vercel choose **Add New → Project** and import the repo.
-2. Set **Root Directory** to `server` and the framework preset to **Other**.
-3. Deploy, then open `https://YOUR-API.vercel.app/health`.
-
-Vercel runs the API as a serverless function, so changes are saved only temporarily and can reset to the seed data at any time.
+2. Set **Root Directory** to `server` and the framework preset to **Node**.
+3. Deploy, then open `/health` on the new address. You should see `{"status":"ok"}`.
 
 ### Front end on Vercel
 
 1. In Vercel choose **Add New → Project** and import the repo.
 2. Set **Root Directory** to `client`. Vite is detected automatically.
-3. Add the environment variable `VITE_API_URL` with your API address (for example `https://YOUR-API.onrender.com`, no trailing slash needed).
+3. Add the environment variable `VITE_API_URL` with your API address (for example `https://taskflow-debloy.vercel.app`, no trailing slash needed).
 4. Deploy.
 
 [client/vercel.json](client/vercel.json) rewrites every path to `index.html`, so deep links like `/dashboard` still work after a refresh. For Netlify, [netlify.toml](netlify.toml) sets the build folder and `client/public/_redirects` holds the same rule; add `VITE_API_URL` in the site settings.
